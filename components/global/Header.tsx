@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Menu, PhoneCall, X } from "lucide-react";
+import { ChevronDown, Menu, PhoneCall, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 
@@ -12,6 +12,15 @@ const navigation = [
   { label: "News & Events", href: "#news" },
   { label: "Customer Reviews", href: "#reviews" },
   { label: "Contact Us", href: "#contact" },
+];
+
+const serviceLinks = [
+  { label: "Cashless & Reimbursement Claims", href: "/services#S1" },
+  { label: "Retail Policy", href: "/services#S2" },
+  { label: "Group Policy", href: "/services#S3" },
+  { label: "Personal Accident Policy", href: "/services#S4" },
+  { label: "Critical Illness Policy", href: "/services#S5" },
+  { label: "SME Verification", href: "/services#S6" },
 ];
 
 export function Header() {
@@ -38,15 +47,43 @@ export function Header() {
             </a>
 
             <nav className="hidden items-center gap-7 lg:flex">
-              {navigation.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="nav-link text-sm font-semibold !text-white transition hover:!text-white/80"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navigation.map((item) =>
+                item.label === "Services" ? (
+                  <div key={item.label} className="group relative">
+                    <a
+                      href={item.href}
+                      className="nav-link inline-flex items-center gap-1 text-sm font-semibold !text-white transition hover:!text-white/80"
+                    >
+                      {item.label}
+                      <ChevronDown
+                        size={14}
+                        className="transition-transform duration-200 group-hover:rotate-180"
+                      />
+                    </a>
+                    <div className="pointer-events-none invisible absolute left-0 top-full pt-3 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
+                      <div className="w-64 rounded-2xl border border-white/10 bg-optimus-ink p-2 shadow-xl backdrop-blur-2xl">
+                        {serviceLinks.map((service) => (
+                          <a
+                            key={service.href}
+                            href={service.href}
+                            className="block rounded-xl px-3.5 py-2 text-sm font-medium !text-white/85 transition hover:bg-white/10 hover:!text-white"
+                          >
+                            {service.label}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="nav-link text-sm font-semibold !text-white transition hover:!text-white/80"
+                  >
+                    {item.label}
+                  </a>
+                )
+              )}
             </nav>
           </div>
 
