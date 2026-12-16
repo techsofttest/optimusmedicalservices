@@ -1,26 +1,203 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-optimus-navy: #0A3C61;
+  --color-optimus-blue: #1278C1;
+  --color-optimus-blue-light: #E7F2FA;
+  --color-optimus-green: #8FC642;
+  --color-optimus-green-light: #F1F8E6;
+  --color-optimus-ink: #1F2937;
+  --color-optimus-muted: #52525B;
+  --color-optimus-paper: #F7FAF4;
+  --color-optimus-white: #FFFFFF;
+
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-editorial: "Cormorant Garamond", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  --page-bg: #F7FAF4;
+  --text-primary: #1F2937;
+  --text-secondary: #52525B;
+  --brand-blue: #1278C1;
+  --brand-navy: #0A3C61;
+  --brand-green: #8FC642;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #CBE4A4;
+  color: #1F2937;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 34, 51, 0.92) 0%,
+      rgba(9, 34, 51, 0.78) 40%,
+      rgba(9, 34, 51, 0.16) 100%
+    );
+}
+
+.image-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(10, 35, 49, 0.82) 100%
+  );
+}
+
+.font-display {
+  font-family: var(--font-display), sans-serif;
+}
+
+.section-kicker {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.button-primary {
+  background: var(--brand-blue);
+  color: white;
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.button-primary:hover {
+  background: var(--brand-navy);
+  transform: translateY(-2px);
+}
+
+.button-light {
+  background: white;
+  color: var(--text-primary);
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.button-light:hover {
+  background: #F1F8E6;
+  transform: translateY(-2px);
+}
+
+.service-card {
+  transition:
+    background 300ms ease,
+    transform 300ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card:hover .service-icon {
+  background: var(--brand-blue);
+  color: white;
+}
+
+.service-icon {
+  transition:
+    background 250ms ease,
+    color 250ms ease;
+}
+
+.editorial-line {
+  width: 3rem;
+  height: 2px;
+  background: var(--brand-green);
+}
+
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+
+.article-image {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.article-card:hover .article-image {
+  transform: scale(1.06);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.5rem;
+  left: 0;
+  height: 2px;
+  background: var(--brand-green);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
