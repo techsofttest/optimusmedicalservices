@@ -11,14 +11,14 @@ export function Hero() {
   return (
     <section id="home" className="relative min-h-screen overflow-hidden bg-optimus-navy">
       <Image
-        src="/hero/h2.png"
+        src="/hero/h6.png"
         alt="Medical claims verification and healthcare investigation"
         fill
         priority
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
 
       <div className="relative mx-auto flex min-h-screen max-w-7xl items-end px-6 pb-12 pt-28 sm:px-10 lg:px-14">
         <ScrollParallax offset={18} className="w-full">

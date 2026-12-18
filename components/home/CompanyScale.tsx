@@ -7,8 +7,8 @@ import { ScrollParallax } from "@/components/ui/ScrollMotion";
 
 const stats = [
   { target: 2016, suffix: "", label: "Founding year" },
-  { target: 10000, suffix: "+", label: "Happy customers" },
-  { target: 190, suffix: "", label: "Companies work with us" },
+  { target: 29, suffix: "", label: "Insurance partnerships" },
+  { target: 16, suffix: "", label: "States covered · Decade of experience" },
   { target: 35, suffix: "", label: "Professional doctors" },
 ];
 
