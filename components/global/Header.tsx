@@ -7,20 +7,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 
 const navigation = [
-  { label: "About Us", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "News & Events", href: "#news" },
-  { label: "Customer Reviews", href: "#reviews" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Services", href: "/services" },
+  { label: "News & Events", href: "/news-and-updates" },
+  { label: "Customer Reviews", href: "/customer-reviews" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const serviceLinks = [
-  { label: "Cashless & Reimbursement Claims", href: "/services#S1" },
-  { label: "Retail Policy", href: "/services#S2" },
-  { label: "Group Policy", href: "/services#S3" },
-  { label: "Personal Accident Policy", href: "/services#S4" },
-  { label: "Critical Illness Policy", href: "/services#S5" },
-  { label: "SME Verification", href: "/services#S6" },
+  { label: "Cashless & Reimbursement Claims", href: "/services/cashless-and-reimbursement-claims" },
+  { label: "Retail Policy", href: "/services/retail-policy" },
+  { label: "Group Policy", href: "/services/group-policy" },
+  { label: "Personal Accident Policy", href: "/services/personal-accident-policy" },
+  { label: "Critical Illness Policy", href: "/services/critical-illness-policy" },
+  { label: "SME Verification", href: "/services/sme-verification" },
 ];
 
 export function Header() {
@@ -32,7 +32,7 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-optimus-ink px-5 py-3.5 shadow-lg backdrop-blur-xl sm:px-7">
           <div className="flex items-center gap-10">
             <a
-              href="#home"
+              href="/"
               aria-label="Optimus Medical Services home"
               className="relative z-50 flex items-center"
             >
@@ -105,7 +105,7 @@ export function Header() {
               </span>
             </a>
 
-            <Button href="#contact" variant="primary" size="md">
+            <Button href="/contact" variant="primary" size="md">
               Get a free quote
             </Button>
           </div>
@@ -143,7 +143,7 @@ export function Header() {
                   </motion.a>
                 ))}
                 <Button
-                  href="#contact"
+                  href="/contact"
                   variant="primary"
                   size="md"
                   onClick={() => setOpen(false)}

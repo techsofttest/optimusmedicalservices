@@ -17,7 +17,7 @@ export function SectionHeading({
     <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
       <p
         className={`section-kicker mb-3 ${
-          dark ? "text-white/80" : "text-optimus-muted"
+          dark ? "!text-white/85" : "text-optimus-muted"
         }`}
       >
         {eyebrow}

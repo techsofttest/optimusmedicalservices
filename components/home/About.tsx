@@ -32,7 +32,7 @@ const values = [
   "Protection",
 ];
 
-export function About() {
+export function About({ showReadMore = true }: { showReadMore?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -55,11 +55,13 @@ export function About() {
           />
 
 
-          <div className="mt-8 flex justify-center">
-            <Button href="/about-us" variant="secondary" size="md">
-              Read more
-            </Button>
-          </div>
+          {showReadMore && (
+            <div className="mt-8 flex justify-center">
+              <Button href="/about-us" variant="secondary" size="md">
+                Read more
+              </Button>
+            </div>
+          )}
         </ScrollParallax>
 
         <ScrollParallax

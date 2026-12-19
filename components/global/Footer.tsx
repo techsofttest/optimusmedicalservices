@@ -62,7 +62,7 @@ export function Footer() {
             <ul className="space-y-3.5 text-md font-bold text-optimus-ink">
               <li><a href="#about" className="transition hover:text-optimus-ink">About Us</a></li>
               <li><a href="/about-us" className="transition hover:text-optimus-ink">Our Story</a></li>
-              <li><a href="#reviews" className="transition hover:text-optimus-ink">Customer Reviews</a></li>
+              <li><a href="/customer-reviews" className="transition hover:text-optimus-ink">Customer Reviews</a></li>
               <li><a href="#services" className="transition hover:text-optimus-ink">Our Expertise</a></li>
             </ul>
           </div>

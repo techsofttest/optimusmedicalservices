@@ -47,7 +47,11 @@ body {
 }
 
 button,
-a {
+a,
+[role="button"],
+input[type="submit"],
+input[type="button"] {
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
